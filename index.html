@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweety Sharma | AI Engineer</title>
+<meta name="description" content="Sweety Sharma, AI Engineer in Esslingen, Germany. LLM evaluation, RAG and conversational AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --card:#ffffff; --ink:#16181d; --muted:#5b6170; --faint:#8b90a0;
+  --line:#e7e4dc; --accent:#3b5bdb; --accent-soft:#eef1fd; --green:#2f9e44;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(251,250,247,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font-weight:700;font-size:19px;color:var(--ink)}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+nav ul a{color:var(--muted);font-size:14.5px;font-weight:500}
+nav ul a:hover{color:var(--accent)}
+@media(max-width:640px){nav ul{gap:14px}nav ul a{font-size:13px}}
+
+/* hero */
+.hero{padding:96px 0 80px}
+.hello{font-family:var(--mono);color:var(--accent);font-size:14px;margin-bottom:14px}
+.hero h1{font-size:clamp(40px,7vw,64px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}
+.hero .title{font-size:clamp(18px,2.6vw,23px);color:var(--muted);font-weight:500;margin:0 0 20px}
+.hero .tag{max-width:620px;color:var(--muted);font-size:17px;margin:0 0 18px}
+.loc{font-size:14px;color:var(--faint);margin-bottom:30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:8px;font-weight:600;font-size:14.5px;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:.15s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#2f4bc0;color:#fff}
+.btn svg{width:17px;height:17px}
+
+/* sections */
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:30px;margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 36px;max-width:640px}
+
+/* about */
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:44px}
+.about p{color:var(--muted);margin:0 0 14px;font-size:16px}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 22px}
+.fact{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.fact:last-child{border-bottom:none}
+.fact b{color:var(--faint);font-weight:500}
+.fact span{text-align:right}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+
+/* projects */
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:760px){.projects{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;transition:.15s}
+.card:hover{border-color:#c9d1f5;box-shadow:0 6px 24px rgba(59,91,219,.07)}
+.card.wide{grid-column:1/-1}
+.meta{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.cat{font-family:var(--mono);font-size:11.5px;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px}
+.live{font-family:var(--mono);font-size:11px;color:var(--green);border:1px solid #b2dfbb;padding:2px 8px;border-radius:5px;font-weight:500}
+.card h3{font-size:20px;margin:0 0 10px;line-height:1.3}
+.card p{color:var(--muted);font-size:15px;margin:0 0 14px}
+.nums{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 16px}
+.num{border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:110px}
+.num b{display:block;font-family:var(--mono);font-size:17px;color:var(--ink)}
+.num small{color:var(--faint);font-size:12px}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 18px}
+.stack span{font-family:var(--mono);font-size:11.5px;color:var(--muted);background:#f3f1ec;padding:3px 8px;border-radius:5px}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.links .btn{padding:8px 14px;font-size:13.5px}
+
+/* experience */
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.job{position:relative;padding-bottom:38px}
+.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:-28px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.when{font-family:var(--mono);font-size:12.5px;color:var(--faint)}
+.job h3{font-size:18.5px;margin:4px 0 2px}
+.where{color:var(--accent);font-size:14.5px;font-weight:500;margin-bottom:10px}
+.job ul{margin:0 0 10px;padding-left:18px;color:var(--muted);font-size:15px}
+.job li{margin-bottom:5px}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.sk h4{margin:0 0 12px;font-size:15px}
+.sk .stack{margin:0}
+
+/* education */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.edu{grid-template-columns:1fr}}
+.edu .sk p{color:var(--muted);font-size:14.5px;margin:0 0 6px}
+
+/* contact */
+.contact{text-align:center}
+.contact .sub{margin:0 auto 30px}
+.contact .btns{justify-content:center}
+
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--faint);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:var(--muted);margin-left:18px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Sweety<span>.</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hello">Hi, my name is</div>
+    <h1>Sweety Sharma</h1>
+    <p class="title">AI Engineer · LLM Evaluation, RAG &amp; Conversational AI</p>
+    <p class="tag">I build LLM systems that people use every day, and I focus on the question that comes after the prototype: does it actually hold up?</p>
+    <div class="loc">📍 Esslingen (near Stuttgart), Germany</div>
+    <div class="btns">
+      <a class="btn primary" href="#about">Know more</a>
+      <a class="btn" href="https://github.com/sweetyAT" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/sweety-sharma-75b69b18b/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+        LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About me</h2>
+    <p class="sub">AI Engineer with an M.Sc. in Data Science from FAU Erlangen-Nürnberg.</p>
+    <div class="about">
+      <div>
+        <p>At Evocenta I work on conversational AI for voice and email assistants, from intent classification and vector databases to benchmarking the agent across 1,295 real use cases. At Hugo Boss I reduced chatbot hallucinations by 30% with a semantic routing layer and built an Excel ingestion pipeline used by 17,000+ employees. At Siemens Healthineers I worked on data pipelines, data quality and forecasting.</p>
+        <p>Much of my work is on German and English data, and evaluation is the part I care about most: test datasets, LLM-as-a-judge, guardrails, and measuring quality, cost and latency before and after release.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>Location</b><span>Esslingen, Germany</span></div>
+        <div class="fact"><b>Education</b><span>M.Sc. Data Science, FAU</span></div>
+        <div class="fact"><b>Experience</b><span>3+ years (AI &amp; data)</span></div>
+        <div class="fact"><b>Languages</b><span>English (C2) · German (B1 in progress)</span></div>
+        <div class="fact"><b>Open to</b><span>AI / LLM Engineer roles in Germany</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>My projects</h2>
+    <p class="sub">Things I built to answer one question each, with the numbers that came out.</p>
+    <div class="projects">
+
+      <div class="card wide">
+        <div class="meta"><span class="cat">RAG · Agents</span><span class="live">● LIVE</span></div>
+        <h3>Production-Grade RAG on Noisy Enterprise Documents</h3>
+        <p>A documentation assistant for Kubernetes and Databricks that stays reliable when the vector database also contains unrelated noise, users ask questions the documents cannot answer, and some inputs are attacks or contain personal data. Built as a LangGraph agent with hybrid search and reranking, a measured relevance threshold so it declines instead of inventing answers, input and output guardrails, PII handling and an MCP server. Evaluated with RAGAS on English and German golden datasets.</p>
+        <div class="nums">
+          <div class="num"><b>3/6 → 6/6</b><small>guardrail test accuracy</small></div>
+          <div class="num"><b>EN + DE</b><small>golden datasets</small></div>
+        </div>
+        <div class="stack"><span>Python</span><span>LangGraph</span><span>FastAPI</span><span>Qdrant</span><span>RAGAS</span><span>NeMo Guardrails</span><span>MCP</span><span>Logfire</span><span>Docker</span><span>Kubernetes</span><span>Pytest</span></div>
+        <div class="links">
+          <a class="btn primary" href="https://sweety-rag-assistant.streamlit.app" target="_blank" rel="noopener">See live</a>
+          <a class="btn" href="https://github.com/sweetyAT/production-grade-rag" target="_blank" rel="noopener">Source code</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="meta"><span class="cat">LLM Evaluation</span></div>
+        <h3>Does an LLM Judge Treat German Answers Differently?</h3>
+        <p>Most judge validation is done in English. This pilot study shows the same human-labelled MT-Bench answer pairs to a judge in English and German and tests whether its verdicts change, along with position bias, cost and latency.</p>
+        <div class="nums">
+          <div class="num"><b>84.7%</b><small>agreement, English</small></div>
+          <div class="num"><b>82.2%</b><small>agreement, German</small></div>
+          <div class="num"><b>p = 0.55</b><small>McNemar test</small></div>
+        </div>
+        <div class="stack"><span>Python</span><span>Groq</span><span>gpt-oss-20b</span><span>MT-Bench</span><span>Statistics</span></div>
+        <div class="links"><a class="btn" href="https://github.com/sweetyAT/llm-judge-language-bias" target="_blank" rel="noopener">Source code</a></div>
+      </div>
+
+      <div class="card">
+        <div class="meta"><span class="cat">Deep Learning · Medical</span></div>
+        <h3>Breast Cancer Detection on Mammograms</h3>
+        <p>ResNet50 and VGG16 models trained at FAU's MaD Lab. Training on overlapping lesion patches improved whole-image AUC from 0.76 to 0.79.</p>
+        <div class="nums">
+          <div class="num"><b>90%</b><small>patch accuracy</small></div>
+          <div class="num"><b>72%</b><small>whole-image accuracy</small></div>
+          <div class="num"><b>0.79</b><small>AUC</small></div>
+        </div>
+        <div class="stack"><span>Python</span><span>PyTorch</span><span>ResNet50</span><span>VGG16</span></div>
+        <div class="links"><a class="btn" href="https://github.com/sweetyAT/breast_cancer_detection" target="_blank" rel="noopener">Source code</a></div>
+      </div>
+
+      <div class="card">
+        <div class="meta"><span class="cat">Hackathon · Team</span></div>
+        <h3>AI-Driven SAP ABAP Code Parsing</h3>
+        <p>HUBAP hackathon team project: a local SAP MCP server connected to GitHub Copilot in Eclipse and VS Code, using Neo4j vector search, MongoDB and Azure Blob Storage for ABAP code parsing and knowledge retrieval.</p>
+        <div class="stack"><span>Python</span><span>MCP</span><span>Neo4j</span><span>MongoDB</span><span>Azure Blob</span></div>
+      </div>
+
+      <div class="card">
+        <div class="meta"><span class="cat">Data Engineering</span></div>
+        <h3>Data Quality &amp; Validation Framework</h3>
+        <p>Checks any CSV for missing values, wrong types, outliers and schema mismatches, with a Streamlit UI and optional Slack alerts. Companion tool: a CSV-to-JSON pipeline that produces validated, schema-aligned output.</p>
+        <div class="stack"><span>Python</span><span>Pandas</span><span>Streamlit</span></div>
+        <div class="links">
+          <a class="btn" href="https://github.com/sweetyAT/data_quality_framework" target="_blank" rel="noopener">Source code</a>
+          <a class="btn" href="https://github.com/sweetyAT/CSV-JSON-Target-Schema-Data-Transformation-Pipeline" target="_blank" rel="noopener">CSV → JSON</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Work experience</h2>
+    <p class="sub">Conversational AI, generative AI and data work across three companies.</p>
+    <div class="tl">
+      <div class="job">
+        <div class="when">Jul 2026 – Present</div>
+        <h3>Junior Data Scientist</h3>
+        <div class="where">Evocenta GmbH · Germany</div>
+        <ul>
+          <li>Built an embedding-based intent classifier for a voice and email assistant covering 300+ use cases on AWS ECS.</li>
+          <li>Benchmarked a production AI agent across 1,295 use cases at 87.9% accuracy, identifying model selection as the main failure source.</li>
+          <li>Found a vector storage design that reduced generic FAQ results from 36% to 2.7%, comparing two approaches across 5,610 use cases.</li>
+          <li>Improved answer quality from 82.9% to 85.4% in a DSPy proof of concept; extended a bilingual public-sector voice chatbot in NeMo Guardrails.</li>
+        </ul>
+        <div class="stack"><span>Python</span><span>DSPy</span><span>AWS Bedrock</span><span>AWS ECS</span><span>NeMo Guardrails</span><span>Claude Code</span></div>
+      </div>
+      <div class="job">
+        <div class="when">May 2025 – Jun 2026</div>
+        <h3>Generative AI &amp; Automation Engineer (Intern &amp; Working Student)</h3>
+        <div class="where">Hugo Boss AG · Germany</div>
+        <ul>
+          <li>Reduced chatbot hallucinations by 30% by adding a semantic routing layer.</li>
+          <li>Built an Excel-to-Markdown ingestion pipeline rolled out to 17,000+ employees.</li>
+          <li>Benchmarked SaaS and on-prem document parsing with Azure AI Document Intelligence, reaching 100% extraction accuracy on the evaluated set.</li>
+          <li>Added structured logging and monitoring of response times and API usage for production AI systems.</li>
+        </ul>
+        <div class="stack"><span>LangChain</span><span>LangGraph</span><span>LlamaIndex</span><span>Azure OpenAI</span><span>CI/CD</span></div>
+      </div>
+      <div class="job">
+        <div class="when">Nov 2023 – Apr 2025</div>
+        <h3>Data Scientist (Working Student)</h3>
+        <div class="where">Siemens Healthineers AG · Germany</div>
+        <ul>
+          <li>Automated supplier geolocation enrichment, cutting manual updates by 30%.</li>
+          <li>Introduced composite-key validation on supplier master data, improving KPI accuracy by 15%.</li>
+          <li>Built SQL pipelines, forecasting models and Power BI dashboards for supplier analytics.</li>
+        </ul>
+        <div class="stack"><span>SQL</span><span>Snowflake</span><span>Power BI</span><span>Python</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="sub">Python is my primary language.</p>
+    <div class="skills">
+      <div class="sk"><h4>LLM &amp; Agents</h4><div class="stack"><span>LangGraph</span><span>LangChain</span><span>LlamaIndex</span><span>MCP</span><span>DSPy</span><span>Azure OpenAI</span><span>AWS Bedrock</span></div></div>
+      <div class="sk"><h4>Evaluation &amp; Safety</h4><div class="stack"><span>RAGAS</span><span>LLM-as-a-judge</span><span>NeMo Guardrails</span><span>Golden datasets</span><span>Pytest</span></div></div>
+      <div class="sk"><h4>Production</h4><div class="stack"><span>FastAPI</span><span>Pydantic</span><span>Docker</span><span>Kubernetes</span><span>GitHub Actions</span><span>Azure DevOps</span><span>Logfire</span></div></div>
+      <div class="sk"><h4>Data &amp; Storage</h4><div class="stack"><span>SQL</span><span>PostgreSQL / pgvector</span><span>Qdrant</span><span>Neo4j</span><span>MongoDB</span><span>Snowflake</span><span>Power BI</span></div></div>
+      <div class="sk"><h4>Machine Learning</h4><div class="stack"><span>PyTorch</span><span>scikit-learn</span><span>Hugging Face</span><span>NLP</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <p class="sub">&nbsp;</p>
+    <div class="edu">
+      <div class="sk">
+        <h4>M.Sc. Data Science</h4>
+        <p>Friedrich-Alexander-Universität Erlangen-Nürnberg</p>
+        <div class="when">Oct 2022 – Sep 2026</div>
+      </div>
+      <div class="sk">
+        <h4>B.Sc. Computer Science</h4>
+        <p>Annie Institute, India</p>
+        <div class="when">Aug 2018 – Aug 2021</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p class="sub">I'm open to AI and LLM engineering roles in Germany. The easiest way to reach me is by email or LinkedIn.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:sweetysh0608@gmail.com">✉ sweetysh0608@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/sweety-sharma-75b69b18b/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/sweetyAT" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Sweety Sharma · Esslingen, Germany</span>
+    <span><a href="https://github.com/sweetyAT">GitHub</a><a href="https://www.linkedin.com/in/sweety-sharma-75b69b18b/">LinkedIn</a><a href="mailto:sweetysh0608@gmail.com">Email</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
