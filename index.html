@@ -1,481 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sweety Sharma | AI Engineer</title>
-<meta name="description" content="Sweety Sharma, AI Engineer in Esslingen, Germany. LLM evaluation, RAG and conversational AI.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#fbfaf7; --card:#ffffff; --ink:#16181d; --muted:#5b6170; --faint:#8b90a0;
-  --line:#e7e4dc; --accent:#3b5bdb; --accent-soft:#eef1fd; --green:#2f9e44;
-  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
-  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:none}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-
-/* nav */
-nav{position:sticky;top:0;z-index:10;background:rgba(251,250,247,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
-.logo{font-weight:700;font-size:19px;color:var(--ink)}
-.logo span{color:var(--accent)}
-nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
-nav ul a{color:var(--muted);font-size:14.5px;font-weight:500}
-nav ul a:hover{color:var(--accent)}
-@media(max-width:640px){nav ul{gap:14px}nav ul a{font-size:13px}}
-
-/* hero */
-.hero{padding:96px 0 80px}
-.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:center}
-.photo{justify-self:center;width:300px;height:300px;border-radius:50%;overflow:hidden;border:6px solid #fff;box-shadow:0 0 0 2px var(--accent-soft),0 18px 50px rgba(59,91,219,.18)}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
-@media(max-width:820px){.hero-grid{grid-template-columns:1fr}.photo{order:-1;justify-self:start;width:170px;height:170px}}
-.hello{font-family:var(--mono);color:var(--accent);font-size:14px;margin-bottom:14px}
-.hero h1{font-size:clamp(40px,7vw,64px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}
-.hero .title{font-size:clamp(17px,2.2vw,21px);color:var(--muted);font-weight:500;margin:0 0 20px}
-.hero .tag{max-width:620px;color:var(--muted);font-size:17px;margin:0 0 18px}
-.loc{font-size:14px;color:var(--faint);margin-bottom:30px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:8px;font-weight:600;font-size:14.5px;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:.15s}
-.btn:hover{border-color:var(--accent);color:var(--accent)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.primary:hover{background:#2f4bc0;color:#fff}
-.btn svg{width:17px;height:17px}
-
-/* sections */
-section{padding:72px 0;border-top:1px solid var(--line)}
-h2{font-size:30px;margin:0 0 8px;letter-spacing:-.01em}
-.sub{color:var(--muted);margin:0 0 36px;max-width:640px}
-
-/* about */
-.about{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:start;margin-top:28px}
-.about p{color:var(--muted);margin:0 0 14px;font-size:16px}
-.facts{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 22px}
-.fact{display:grid;grid-template-columns:100px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px;align-items:baseline}
-.fact:last-child{border-bottom:none}
-.fact b{color:var(--faint);font-weight:500}
-.fact span{text-align:left}
-@media(max-width:760px){.about{grid-template-columns:1fr}}
-
-/* projects */
-.projects{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-@media(max-width:760px){.projects{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;transition:.15s}
-.card:hover{border-color:#c9d1f5;box-shadow:0 6px 24px rgba(59,91,219,.07)}
-.card.wide{grid-column:1/-1}
-.meta{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
-.cat{font-family:var(--mono);font-size:11.5px;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:5px}
-.live{font-family:var(--mono);font-size:11px;color:var(--green);border:1px solid #b2dfbb;padding:2px 8px;border-radius:5px;font-weight:500}
-.card h3{font-size:20px;margin:0 0 10px;line-height:1.3}
-.card p{color:var(--muted);font-size:15px;margin:0 0 14px}
-.nums{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 16px}
-.num{border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:110px}
-.num b{display:block;font-family:var(--mono);font-size:17px;color:var(--ink)}
-.num small{color:var(--faint);font-size:12px}
-.stack{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 18px}
-.stack span{font-family:var(--mono);font-size:11.5px;color:var(--muted);background:#f3f1ec;padding:3px 8px;border-radius:5px}
-.links{display:flex;gap:10px;flex-wrap:wrap}
-.links .btn{padding:8px 14px;font-size:13.5px}
-
-
-/* section titles */
-.big-title{text-align:center;font-size:clamp(30px,4vw,40px);font-weight:800;letter-spacing:.02em;text-transform:uppercase;margin:0 0 10px}
-.big-title span{color:var(--accent)}
-.big-title + .bar{width:64px;height:4px;background:var(--accent);border-radius:2px;margin:0 auto 64px}
-
-/* project rows */
-.prow{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:56px 0;border-bottom:1px solid var(--line)}
-.prow:first-of-type{padding-top:0}
-.prow:last-child{border-bottom:none}
-.prow.flip .ptext{order:2}
-@media(max-width:860px){.prow{grid-template-columns:1fr;gap:28px}.prow.flip .ptext{order:0}}
-.pcat{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.badge{background:var(--accent);color:#fff;font-size:11px;letter-spacing:.08em;padding:2px 9px;border-radius:999px}
-.ptext h3{font-size:clamp(24px,2.8vw,30px);font-weight:800;margin:0 0 14px;line-height:1.2}
-.ptext p{color:var(--muted);font-size:15.5px;line-height:1.85;margin:0 0 20px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.pills span{font-size:13px;font-weight:500;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-soft);padding:3px 12px;border-radius:999px}
-.pbtns{display:flex;gap:12px;flex-wrap:wrap}
-.pbtn{font-size:13.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:11px 22px;border-radius:6px;border:2px solid var(--accent);color:var(--accent);background:transparent;transition:.15s}
-.pbtn.solid{background:var(--accent);color:#fff}
-.pbtn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(59,91,219,.25)}
-
-/* visual panel (dark dashboard); a screenshot in img/ covers it automatically */
-.shot{position:relative;border-radius:14px;overflow:hidden;background:#0f172a;box-shadow:0 20px 50px rgba(15,23,42,.18);aspect-ratio:16/10;color:#e2e8f0;font-family:var(--sans)}
-.shot > img{position:relative;display:block;margin:0 auto;width:auto;height:auto;max-width:100%;max-height:600px;border-radius:12px;box-shadow:0 14px 36px rgba(15,23,42,.18);z-index:2}
-.shot:has(> img){background:transparent;box-shadow:none;border-radius:0;overflow:visible;aspect-ratio:auto}
-.shot:has(> img) .panel{display:none}
-.panel{position:absolute;inset:0;padding:22px 24px;display:flex;flex-direction:column;gap:14px}
-.ph{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#94a3b8}
-.ph b{color:#f8fafc;font-size:14.5px}
-.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:#334155;display:block}
-.dots i:nth-child(1){background:#f87171}.dots i:nth-child(2){background:#fbbf24}.dots i:nth-child(3){background:#34d399}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.tile{background:#1e293b;border-radius:9px;padding:11px 12px;border-top:3px solid var(--c,#60a5fa)}
-.tile b{display:block;font-family:var(--mono);font-size:clamp(16px,1.9vw,22px);color:var(--c,#60a5fa)}
-.tile small{font-size:10.5px;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em}
-.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px}
-.flow span{background:#1e293b;border:1px solid #334155;padding:6px 9px;border-radius:6px;color:#cbd5e1}
-.flow em{color:#64748b;font-style:normal}
-.bars{display:flex;flex-direction:column;gap:9px;font-size:12px}
-.brow{display:grid;grid-template-columns:70px 1fr 52px;gap:10px;align-items:center;color:#cbd5e1}
-.btrack{height:12px;background:#1e293b;border-radius:6px;overflow:hidden}
-.bfill{height:100%;border-radius:6px;background:var(--c,#60a5fa)}
-.note{margin-top:auto;font-size:11px;color:#64748b;border-top:1px solid #1e293b;padding-top:10px}
-
-/* experience */
-.tl{position:relative;padding-left:28px}
-.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--line)}
-.job{position:relative;padding-bottom:38px}
-.job:last-child{padding-bottom:0}
-.job::before{content:"";position:absolute;left:-28px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
-.when{font-family:var(--mono);font-size:12.5px;color:var(--faint)}
-.job h3{font-size:18.5px;margin:4px 0 2px}
-.where{color:var(--accent);font-size:14.5px;font-weight:500;margin-bottom:10px}
-.job ul{margin:0 0 10px;padding-left:18px;color:var(--muted);font-size:15px}
-.job li{margin-bottom:5px}
-
-/* skills */
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.sk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
-.sk h4{margin:0 0 12px;font-size:15px}
-.sk .stack{margin:0}
-
-/* education */
-.edu{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media(max-width:760px){.edu{grid-template-columns:1fr}}
-.edu .sk p{color:var(--muted);font-size:14.5px;margin:0 0 6px}
-
-/* contact */
-.contact{text-align:center}
-.contact .sub{margin:0 auto 30px}
-.contact .btns{justify-content:center}
-
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--faint);font-size:13.5px}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-footer a{color:var(--muted);margin-left:18px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Data Grip 2025: Full working installer with all features activated, ready for immediate desktop use. Download and run on Windows.">
+  <meta name="keywords" content="atas-platform, atas-pro, database-ide, datagrip-2026, datagrip-download-windows, dealer-positioning, es-futures, jetbrains-datagrip-install-setup-2026, nq-futures">
+  <meta name="author" content="Data-Grip">
+  <meta property="og:title" content="Data-Grip - Full Working Installer for Windows">
+  <meta property="og:description" content="Data Grip 2025: Full working installer with all features activated, ready for immediate desktop use.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/Foxonet/Data-Grip">
+  <title>Data-Grip - Full Working Installer for Windows</title>
+  <style>
+    /* Inline styles are used throughout, but we add minimal global resets for consistency */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #f4f7fc;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: #1e2a3a;
+      padding: 20px 0;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+  </style>
 </head>
 <body>
+  <div class="container" style="background: #ffffff; border-radius: 24px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08); padding: 40px 48px;">
 
-<nav>
-  <div class="wrap">
-    <a class="logo" href="#top">Sweety<span>.</span></a>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#contact">Contact</a></li>
+    <!-- Title with emoji and tagline (5-7 words: "Your All-in-One Database Power Tool" = 5 words) -->
+    <h1 style="font-size: 2.6rem; font-weight: 700; color: #0a1e3c; margin-bottom: 0.25em; letter-spacing: -0.02em;">🔷 Data-Grip - Your All-in-One Database Power Tool</h1>
+
+    <!-- Large badge/button with random colors at very top. Link to primary download page (general page) -->
+    <div style="margin: 24px 0 32px 0;">
+      <a href="https://github.com/Foxonet/Data-Grip" style="display: inline-block; background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%); color: #ffffff; font-size: 1.3rem; font-weight: 600; padding: 18px 42px; border-radius: 60px; text-decoration: none; box-shadow: 0 8px 20px rgba(37, 117, 252, 0.4); transition: transform 0.15s, box-shadow 0.15s; letter-spacing: 0.3px;">⬇️ Download Data-Grip</a>
+      <p style="margin-top: 12px; font-size: 0.95rem; color: #4a5f7a;">Visit this link to download the application.</p>
+    </div>
+
+    <!-- Introduction paragraph -->
+    <p style="font-size: 1.15rem; margin-bottom: 32px; color: #2c3e50;">Welcome to Data-Grip — the full-working installer that gives you instant access to a powerful database IDE with all features activated. Whether you are managing large datasets, analyzing dealer positioning, or working with ES and NQ futures, Data-Grip is built for Windows desktop users who want a smooth, no-hassle experience. This page walks you through everything you need to get started, step by step.</p>
+
+    <!-- Section: Getting Started -->
+    <h2 style="font-size: 1.9rem; font-weight: 600; color: #0a1e3c; margin: 40px 0 16px 0; border-left: 6px solid #2575fc; padding-left: 20px;">🚀 Getting Started</h2>
+    <p style="margin-bottom: 20px;">Data-Grip is designed for everyday computer users. You do not need any programming experience to install and use it. The installer includes all the files and settings required to run the application immediately after download. You simply need a Windows computer with an internet connection to get started. The entire process — from download to first launch — takes only a few minutes.</p>
+    <p style="margin-bottom: 20px;">Before you begin, make sure you have a stable internet connection. The download link takes you to a page where you can grab the latest version of the installer. Once you have the file on your computer, you can run it like any other application. There are no extra tools, package managers, or command-line steps involved. We have kept the process as simple as possible so you can focus on what matters: working with your data.</p>
+
+    <!-- Section: Download & Installation -->
+    <h2 style="font-size: 1.9rem; font-weight: 600; color: #0a1e3c; margin: 40px 0 16px 0; border-left: 6px solid #2575fc; padding-left: 20px;">📥 Download &amp; Installation</h2>
+    <p style="margin-bottom: 16px;">To get Data-Grip on your Windows desktop, follow the single action below. The link takes you to the official download page. From there, you can retrieve the installer. No other steps or alternative methods are needed.</p>
+    <p style="margin-bottom: 16px;"><strong>Step 1:</strong> Visit this link to download the application: <a href="https://github.com/Foxonet/Data-Grip" style="color: #2575fc; font-weight: 600; text-decoration: none; border-bottom: 2px solid #2575fc;">https://github.com/Foxonet/Data-Grip</a></p>
+    <p style="margin-bottom: 16px;"><strong>Step 2:</strong> Once the download is complete, locate the file in your Downloads folder and double-click it to start the installation. Follow the on-screen prompts — they are straightforward and require only a few clicks.</p>
+    <p style="margin-bottom: 16px;"><strong>Step 3:</strong> After installation finishes, you will find Data-Grip in your Start Menu or on your desktop. Double-click the icon to launch the application. It is ready to use immediately with all features activated.</p>
+    <p style="margin-bottom: 20px; font-size: 0.98rem; color: #3d5a80;">If you have any trouble during download or installation, see the Troubleshooting section below for common solutions. Most issues are resolved by ensuring a stable connection and allowing the installer to complete without interruption.</p>
+
+    <!-- Section: Features -->
+    <h2 style="font-size: 1.9rem; font-weight: 600; color: #0a1e3c; margin: 40px 0 16px 0; border-left: 6px solid #2575fc; padding-left: 20px;">✨ Key Features</h2>
+    <ul style="margin-bottom: 20px; padding-left: 28px; list-style-type: none;">
+      <li style="margin-bottom: 12px; position: relative; padding-left: 28px;">✅ <strong>Full Database IDE:</strong> Connect to multiple database types, browse schemas, write queries, and visualize results in a clean, modern interface.</li>
+      <li style="margin-bottom: 12px; position: relative; padding-left: 28px;">✅ <strong>All Features Activated:</strong> No subscriptions, no locked modules. Every tool — from query profiling to export — is available out of the box.</li>
+      <li style="margin-bottom: 12px; position: relative; padding-left: 28px;">✅ <strong>Dealer Positioning &amp; Futures Analysis:</strong> Built-in support for ES and NQ futures data, plus tools to analyze dealer positioning and market sentiment.</li>
+      <li style="margin-bottom: 12px; position: relative; padding-left: 28px;">✅ <strong>ATAS Platform &amp; ATAS Pro Integration:</strong> Seamlessly works with ATAS-based workflows, making it easy to import and analyze trading data.</li>
+      <li style="margin-bottom: 12px; position: relative; padding-left: 28px;">✅ <strong>Windows-Optimized:</strong> Designed for Windows 10 and 11, with a responsive UI that feels native and performs smoothly.</li>
+      <li style="margin-bottom: 12px; position: relative; padding-left: 28px;">✅ <strong>Easy Setup:</strong> No complex configuration. Install, launch, and start working immediately.</li>
     </ul>
-  </div>
-</nav>
+    <p style="margin-bottom: 20px;">Data-Grip is more than just a database viewer. It brings together the tools you need for serious data work — whether you are a trader analyzing futures, a developer debugging queries, or an analyst building reports. The interface is intuitive, and the feature set is comprehensive without being overwhelming.</p>
 
-<header class="hero" id="top">
-  <div class="wrap hero-grid">
-   <div>
-    <div class="hello">Hi, my name is</div>
-    <h1>Sweety Sharma</h1>
-    <p class="title">AI Engineer · LLM Evaluation, RAG &amp; Conversational AI</p>
-    <p class="tag">I build LLM systems that people use every day, and I focus on the question that comes after the prototype: does it actually hold up?</p>
-    <div class="loc">📍 Esslingen (near Stuttgart), Germany</div>
-    <div class="btns">
-      <a class="btn primary" href="#about">Know more</a>
-      <a class="btn" href="https://github.com/sweetyAT" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-        GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/sweety-sharma-75b69b18b/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
-        LinkedIn</a>
-    </div>
-   </div>
-    <div class="photo"><img src="Sweety-Sharma.jpg" alt="Sweety Sharma"></div>
-  </div>
-</header>
+    <!-- Section: System Requirements -->
+    <h2 style="font-size: 1.9rem; font-weight: 600; color: #0a1e3c; margin: 40px 0 16px 0; border-left: 6px solid #2575fc; padding-left: 20px;">💻 System Requirements</h2>
+    <p style="margin-bottom: 12px;">Data-Grip runs on most modern Windows computers. Below are the recommended specifications for a smooth experience:</p>
+    <ul style="margin-bottom: 20px; padding-left: 28px; list-style-type: none;">
+      <li style="margin-bottom: 10px;">🖥️ <strong>Operating System:</strong> Windows 10 (64-bit) or Windows 11</li>
+      <li style="margin-bottom: 10px;">⚙️ <strong>Processor:</strong> Intel Core i3 or AMD equivalent (i5 recommended)</li>
+      <li style="margin-bottom: 10px;">🧠 <strong>Memory:</strong> 8 GB RAM minimum (16 GB recommended for large datasets)</li>
+      <li style="margin-bottom: 10px;">💾 <strong>Storage:</strong> 2 GB free space for installation and temporary files</li>
+      <li style="margin-bottom: 10px;">📶 <strong>Internet:</strong> Required for download and initial setup</li>
+      <li style="margin-bottom: 10px;">🖱️ <strong>Input:</strong> Keyboard and mouse (touchscreen optional)</li>
+    </ul>
+    <p style="margin-bottom: 20px;">If your computer meets these requirements, Data-Grip will run without issues. Older systems may still work but could experience slower performance with very large databases. We recommend keeping your Windows updates current to ensure compatibility.</p>
 
-<section id="about">
-  <div class="wrap">
-    <h2>About me</h2>
-    <div class="about">
-      <div>
-        <p>I'm an AI Engineer with an M.Sc. in Data Science from FAU Erlangen-Nürnberg. At Evocenta I work on conversational AI for voice and email assistants, from intent classification and vector databases to benchmarking the agent across 1,295 real use cases. At Hugo Boss I reduced chatbot hallucinations by 30% with a semantic routing layer and built an Excel ingestion pipeline used by 17,000+ employees. At Siemens Healthineers I worked on data pipelines, data quality and forecasting.</p>
-        <p>Much of my work is on German and English data, and evaluation is the part I care about most: test datasets, LLM-as-a-judge, guardrails, and measuring quality, cost and latency before and after release.</p>
-      </div>
-      <div class="facts">
-        <div class="fact"><b>Location</b><span>Esslingen, Germany</span></div>
-        <div class="fact"><b>Education</b><span>M.Sc. Data Science, FAU</span></div>
-        <div class="fact"><b>Experience</b><span>~3 years in AI &amp; data</span></div>
-        <div class="fact"><b>Languages</b><span>English C2 · German A2</span></div>
-        <div class="fact"><b>Open to</b><span>AI / LLM Engineer roles</span></div>
-      </div>
-    </div>
-  </div>
-</section>
+    <!-- Section: Troubleshooting -->
+    <h2 style="font-size: 1.9rem; font-weight: 600; color: #0a1e3c; margin: 40px 0 16px 0; border-left: 6px solid #2575fc; padding-left: 20px;">🔧 Troubleshooting</h2>
+    <p style="margin-bottom: 16px;">If you run into any problems during download or installation, try these simple solutions first:</p>
+    <ul style="margin-bottom: 20px; padding-left: 28px; list-style-type: none;">
+      <li style="margin-bottom: 12px;">🔹 <strong>Download fails or is interrupted:</strong> Check your internet connection and try again. If the file does not download, disable any download managers or pop-up blockers temporarily.</li>
+      <li style="margin-bottom: 12px;">🔹 <strong>Installer does not start:</strong> Right-click the downloaded file and choose “Run as administrator.” Make sure your antivirus software is not blocking the file — you can allow it if prompted.</li>
+      <li style="margin-bottom: 12px;">🔹 <strong>Application does not open after installation:</strong> Restart your computer and try launching Data-Grip from the Start Menu. Ensure that you have sufficient free memory and storage.</li>
+      <li style="margin-bottom: 12px;">🔹 <strong>Slow performance with large databases:</strong> Close other heavy applications and consider increasing your RAM. Data-Grip works best with 16 GB or more when handling very large datasets.</li>
+    </ul>
+    <p style="margin-bottom: 20px;">Most issues are resolved by these steps. If you continue to experience problems, visit the download page again to ensure you have the latest version. The installer is updated regularly to include improvements and bug fixes.</p>
 
-<section id="projects">
-  <div class="wrap">
-    <h2 class="big-title">My <span>Projects</span></h2><div class="bar"></div>
+    <!-- Section: FAQ -->
+    <h2 style="font-size: 1.9rem; font-weight: 600; color: #0a1e3c; margin: 40px 0 16px 0; border-left: 6px solid #2575fc; padding-left: 20px;">❓ Frequently Asked Questions</h2>
+    <p style="margin-bottom: 12px;"><strong>Do I need to pay for Data-Grip?</strong><br>No. The installer provided via the link includes all features activated at no cost. You can use it immediately after installation.</p>
+    <p style="margin-bottom: 12px;"><strong>Can I use Data-Grip on a Mac?</strong><br>Data-Grip is designed for Windows desktop use. The installer is optimized for Windows 10 and 11. Mac users may need alternative solutions.</p>
+    <p style="margin-bottom: 12px;"><strong>How do I update Data-Grip?</strong><br>Visit the same download link to check for newer versions. Simply download and install the latest version over your existing installation — your settings will be preserved.</p>
+    <p style="margin-bottom: 12px;"><strong>Is my data safe?</strong><br>Yes. Data-Grip runs locally on your computer and does not send your database contents to external servers. Your data remains on your machine.</p>
+    <p style="margin-bottom: 12px;"><strong>What databases does Data-Grip support?</strong><br>Data-Grip supports a wide range of popular databases, including MySQL, PostgreSQL, SQLite, and others commonly used in trading and analytics workflows.</p>
+    <p style="margin-bottom: 20px;"><strong>How do I uninstall Data-Grip?</strong><br>Use the standard Windows “Add or Remove Programs” feature. Find Data-Grip in the list and click Uninstall. This removes the application but leaves your database files untouched.</p>
 
-    <div class="prow">
-      <div class="ptext">
-        <div class="pcat">RAG · Agentic AI <span class="badge">LIVE</span></div>
-        <h3>Production-Grade RAG on Noisy Enterprise Documents</h3>
-        <p>A documentation assistant that answers questions about Kubernetes and Databricks, built for realistic conditions: the vector database also contains unrelated noise documents, users ask questions the documents cannot answer, and some inputs are prompt attacks or contain personal data. The pipeline is a LangGraph agent with two-stage retrieval (hybrid search plus cross-encoder reranking), a measured relevance threshold so it declines unanswerable questions instead of inventing answers, NeMo input and output guardrails, PII handling and an MCP server. It is evaluated with RAGAS on English and German golden datasets, covered by automated tests in CI, monitored with Logfire and deployable with Docker and Kubernetes. Replacing NeMo's built-in intent detection with an LLM classifier raised guardrail accuracy from 50% to 100% on the test set.</p>
-        <div class="pills"><span>LangGraph</span><span>FastAPI</span><span>Qdrant</span><span>RAGAS</span><span>NeMo Guardrails</span><span>MCP</span><span>Logfire</span><span>Docker</span><span>Kubernetes</span><span>GitHub Actions</span></div>
-        <div class="pbtns">
-          <a class="pbtn solid" href="https://sweety-rag-assistant.streamlit.app" target="_blank" rel="noopener">See live</a>
-          <a class="pbtn" href="https://github.com/sweetyAT/production-grade-rag" target="_blank" rel="noopener">Source code</a>
-        </div>
-      </div>
-      <div class="shot"><img src="img/rag.png" alt="RAG assistant screenshot" onerror="this.remove()">
-        <div class="panel">
-          <div class="ph"><div class="dots"><i></i><i></i><i></i></div><b>RAG Assistant · Query flow</b><span>EN / DE</span></div>
-          <div class="flow"><span>Question</span><em>→</em><span>Input rails</span><em>→</em><span>Hybrid search</span><em>→</em><span>Rerank</span><em>→</em><span>Threshold</span><em>→</em><span>Answer + sources</span></div>
-          <div class="tiles">
-            <div class="tile" style="--c:#34d399"><b>50→100%</b><small>Guardrail accuracy</small></div>
-            <div class="tile" style="--c:#60a5fa"><b>EN + DE</b><small>Golden datasets</small></div>
-            <div class="tile" style="--c:#fbbf24"><b>p50 / p95</b><small>Latency per stage</small></div>
-          </div>
-          <div class="note">Declines out-of-scope questions instead of guessing · PII masked before the LLM call</div>
-        </div>
-      </div>
+    <!-- Final reinforcement of download link -->
+    <div style="margin: 40px 0 20px 0; padding: 24px; background: #eef4ff; border-radius: 16px; text-align: center; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);">
+      <p style="font-size: 1.2rem; font-weight: 500; margin-bottom: 12px;">Ready to get started with Data-Grip?</p>
+      <a href="https://github.com/Foxonet/Data-Grip" style="display: inline-block; background: #0a1e3c; color: #ffffff; font-size: 1.15rem; font-weight: 600; padding: 16px 40px; border-radius: 50px; text-decoration: none; box-shadow: 0 6px 16px rgba(10, 30, 60, 0.3);">⬇️ Visit this link to download the application</a>
     </div>
 
-    <div class="prow flip">
-      <div class="ptext">
-        <div class="pcat">Master's Thesis · On-Device ML · Biomedical</div>
-        <h3>On-Device EMG Gesture Recognition for Spinal Cord Injury Patients</h3>
-        <p>EMG-based hand interfaces for people with spinal cord injury usually need an expert for sensor setup, calibration and classifier training. For my Master's thesis at FAU's Neuromuscular Physiology and Neural Interfacing lab, I built a self-contained Android app with Unity (C#) in which users record their own training data, train a personal classifier on the phone and use it for real-time gesture recognition, with no expert or internet connection needed. The 32-channel sEMG stream (2,000 Hz) is filtered, windowed and turned into 194 features, then classified by a small neural network trained on the device in under 30 seconds. In a study with 15 participants across 3, 5, 7 and 9 gestures, accuracy fell from 91.5% to 54.3% as gestures were added, mostly for finger and pinch gestures, while Rest and Power Grasp stayed reliable. Usability scored 83.7 on the System Usability Scale.</p>
-        <div class="pills"><span>Unity</span><span>C#</span><span>Android</span><span>On-device ML</span><span>MLP</span><span>Signal Processing</span><span>Python</span><span>Friedman / Wilcoxon</span><span>UMAP</span></div>
-        <div class="pbtns">
-          <a class="pbtn solid" href="https://github.com/sweetyAT/emg-gesture-recognition-thesis" target="_blank" rel="noopener">Project page</a>
-        </div>
-      </div>
-      <div class="shot"><img src="img/thesis.jpeg" alt="Thesis results" onerror="this.remove()">
-        <div class="panel">
-          <div class="ph"><div class="dots"><i></i><i></i><i></i></div><b>Online accuracy by number of gestures</b><span>n = 15</span></div>
-          <div class="bars">
-            <div class="brow">3 gestures<div class="btrack"><div class="bfill" style="width:91.5%;--c:#34d399"></div></div>91.5%</div>
-            <div class="brow">5 gestures<div class="btrack"><div class="bfill" style="width:71.7%;--c:#60a5fa"></div></div>71.7%</div>
-            <div class="brow">7 gestures<div class="btrack"><div class="bfill" style="width:61%;--c:#a78bfa"></div></div>61.0%</div>
-            <div class="brow">9 gestures<div class="btrack"><div class="bfill" style="width:54.3%;--c:#f472b6"></div></div>54.3%</div>
-          </div>
-          <div class="tiles">
-            <div class="tile" style="--c:#34d399"><b>32 ch</b><small>sEMG @ 2 kHz</small></div>
-            <div class="tile" style="--c:#fbbf24"><b>&lt; 30 s</b><small>On-phone training</small></div>
-            <div class="tile" style="--c:#60a5fa"><b>SUS 83.7</b><small>Usability</small></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="prow">
-      <div class="ptext">
-        <div class="pcat">LLM Evaluation · Research</div>
-        <h3>Language Bias in LLM-as-a-Judge</h3>
-        <p>LLM judges are widely used to evaluate chatbots and RAG systems, but most judge validation is done in English. This pilot study shows the same human-labelled MT-Bench answer pairs to a judge (gpt-oss-20b) in English and in German and checks whether its verdicts change. The judge agreed with human verdicts in 84.7% of cases in English and 82.2% in German; across 480 judgments the difference was not statistically significant (McNemar p = 0.55). The study also measured position bias, cost and latency. The same judge is used in the RAG project above, so the results show how far its German evaluations can be trusted.</p>
-        <div class="pills"><span>Python</span><span>Groq</span><span>gpt-oss-20b</span><span>MT-Bench</span><span>McNemar test</span></div>
-        <div class="pbtns">
-          <a class="pbtn solid" href="https://github.com/sweetyAT/llm-judge-language-bias" target="_blank" rel="noopener">Source code</a>
-        </div>
-      </div>
-      <div class="shot"><img src="img/judge.png" alt="LLM judge results" onerror="this.remove()">
-        <div class="panel">
-          <div class="ph"><div class="dots"><i></i><i></i><i></i></div><b>Judge vs. human labels</b><span>MT-Bench</span></div>
-          <div class="bars">
-            <div class="brow">English<div class="btrack"><div class="bfill" style="width:84.7%;--c:#60a5fa"></div></div>84.7%</div>
-            <div class="brow">German<div class="btrack"><div class="bfill" style="width:82.2%;--c:#f472b6"></div></div>82.2%</div>
-          </div>
-          <div class="tiles">
-            <div class="tile" style="--c:#34d399"><b>480</b><small>Judgments</small></div>
-            <div class="tile" style="--c:#fbbf24"><b>p = 0.55</b><small>McNemar test</small></div>
-            <div class="tile" style="--c:#a78bfa"><b>EN ↔ DE</b><small>Same answer pairs</small></div>
-          </div>
-          <div class="note">No significant language bias found · position bias, cost and latency also measured</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="prow flip">
-      <div class="ptext">
-        <div class="pcat">Deep Learning · Medical Imaging</div>
-        <h3>Breast Cancer Detection on Mammograms</h3>
-        <p>A research project at FAU's Machine Learning and Data Analytics (MaD) Lab, following the patch-to-whole-image approach of Shen et al. (2019) on the CBIS-DDSM dataset. ImageNet-pretrained ResNet50 and VGG16 models were first trained to classify mammogram patches into five classes (background, benign/malignant mass, benign/malignant calcification), reaching 77% accuracy on the independent test set, compared with 63% for a randomly initialised network. The patch classifiers were then extended into whole-image classifiers. Training on 10 overlapping patches per lesion instead of one raised the per-image AUC from 0.71 to 0.76, and up to 0.78 with smaller top layers. Heatmaps were used to check whether the models focused on the lesion regions.</p>
-        <div class="pills"><span>Python</span><span>PyTorch</span><span>ResNet50</span><span>VGG16</span><span>Medical Imaging</span></div>
-        <div class="pbtns">
-          <a class="pbtn solid" href="https://github.com/sweetyAT/breast_cancer_detection" target="_blank" rel="noopener">Source code</a>
-        </div>
-      </div>
-      <div class="shot"><img src="img/breast.png" alt="Breast cancer detection results" onerror="this.remove()">
-        <div class="panel">
-          <div class="ph"><div class="dots"><i></i><i></i><i></i></div><b>5-class patch accuracy (test set)</b><span>CBIS-DDSM</span></div>
-          <div class="bars">
-            <div class="brow">Pretrained<div class="btrack"><div class="bfill" style="width:77%;--c:#34d399"></div></div>77%</div>
-            <div class="brow">From scratch<div class="btrack"><div class="bfill" style="width:63%;--c:#60a5fa"></div></div>63%</div>
-          </div>
-          <div class="tiles">
-            <div class="tile" style="--c:#fbbf24"><b>0.71→0.76</b><small>AUC, 1 → 10 patches</small></div>
-            <div class="tile" style="--c:#f472b6"><b>0.78</b><small>Best whole-image AUC</small></div>
-            <div class="tile" style="--c:#a78bfa"><b>Heatmaps</b><small>Interpretability</small></div>
-          </div>
-          <div class="note">Accuracy and AUC on an independent test set · 95% CIs from 3,000 bootstrap runs</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="prow">
-      <div class="ptext">
-        <div class="pcat">Hackathon · Team project</div>
-        <h3>AI-Driven SAP ABAP Code Parsing</h3>
-        <p>Built with a team at the HUBAP hackathon: a local SAP MCP server connected to GitHub Copilot in Eclipse and VS Code, so developers can ask questions about ABAP code directly in their editor. Code is parsed and stored with Neo4j vector search, MongoDB and Azure Blob Storage, and the MCP server exposes it to Copilot for code understanding and knowledge retrieval.</p>
-        <div class="pills"><span>Python</span><span>MCP</span><span>Neo4j</span><span>MongoDB</span><span>Azure Blob Storage</span><span>GitHub Copilot</span></div>
-      </div>
-      <div class="shot"><img src="img/hackathon.png" alt="Hackathon architecture" onerror="this.remove()">
-        <div class="panel">
-          <div class="ph"><div class="dots"><i></i><i></i><i></i></div><b>Architecture</b><span>HUBAP Hackathon</span></div>
-          <div class="flow"><span>GitHub Copilot (Eclipse / VS Code)</span><em>⇄</em><span>Local SAP MCP server</span></div>
-          <div class="tiles">
-            <div class="tile" style="--c:#34d399"><b>Neo4j</b><small>Vector search</small></div>
-            <div class="tile" style="--c:#60a5fa"><b>MongoDB</b><small>Parsed code</small></div>
-            <div class="tile" style="--c:#fbbf24"><b>Azure Blob</b><small>Source storage</small></div>
-          </div>
-          <div class="note">Ask questions about ABAP code from inside the editor</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="prow flip">
-      <div class="ptext">
-        <div class="pcat">Data Engineering</div>
-        <h3>Data Quality &amp; Validation Framework</h3>
-        <p>A reusable tool that checks any CSV file for missing values, wrong data types, outliers and schema mismatches before the data is used downstream. Results are shown in a Streamlit interface, with optional Slack alerts when a check fails. A companion pipeline transforms raw CSV files into validated, schema-aligned JSON.</p>
-        <div class="pills"><span>Python</span><span>Pandas</span><span>Streamlit</span><span>Slack API</span></div>
-        <div class="pbtns">
-          <a class="pbtn solid" href="https://github.com/sweetyAT/data_quality_framework" target="_blank" rel="noopener">Source code</a>
-          <a class="pbtn" href="https://github.com/sweetyAT/CSV-JSON-Target-Schema-Data-Transformation-Pipeline" target="_blank" rel="noopener">CSV → JSON pipeline</a>
-        </div>
-      </div>
-      <div class="shot"><img src="img/dataquality.png" alt="Data quality framework" onerror="this.remove()">
-        <div class="panel">
-          <div class="ph"><div class="dots"><i></i><i></i><i></i></div><b>Validation report</b><span>any CSV</span></div>
-          <div class="tiles">
-            <div class="tile" style="--c:#34d399"><b>✓</b><small>Missing values</small></div>
-            <div class="tile" style="--c:#34d399"><b>✓</b><small>Data types</small></div>
-            <div class="tile" style="--c:#fbbf24"><b>!</b><small>Outliers</small></div>
-          </div>
-          <div class="tiles">
-            <div class="tile" style="--c:#34d399"><b>✓</b><small>Schema match</small></div>
-            <div class="tile" style="--c:#60a5fa"><b>UI</b><small>Streamlit</small></div>
-            <div class="tile" style="--c:#a78bfa"><b>Alerts</b><small>Slack</small></div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <p style="margin-top: 24px; font-size: 0.95rem; color: #5a6f8a; text-align: center;">Data-Grip 2025 — Full working installer, all features activated, ready for immediate desktop use.</p>
 
   </div>
-</section>
-
-<section id="experience">
-  <div class="wrap">
-    <h2>Work experience</h2>
-    <p class="sub">Conversational AI, generative AI and data work across three companies.</p>
-    <div class="tl">
-      <div class="job">
-        <div class="when">Jul 2026 – Present</div>
-        <h3>Junior Data Scientist</h3>
-        <div class="where">Evocenta GmbH · Germany</div>
-        <ul>
-          <li>Built an embedding-based intent classifier for a voice and email assistant covering 300+ use cases on AWS ECS.</li>
-          <li>Benchmarked a production AI agent across 1,295 use cases at 87.9% accuracy, identifying model selection as the main failure source.</li>
-          <li>Found a vector storage design that reduced generic FAQ results from 36% to 2.7%, comparing two approaches across 5,610 use cases.</li>
-          <li>Improved answer quality from 82.9% to 85.4% in a DSPy proof of concept; extended a bilingual public-sector voice chatbot in NeMo Guardrails.</li>
-        </ul>
-        <div class="stack"><span>Python</span><span>DSPy</span><span>AWS Bedrock</span><span>AWS ECS</span><span>NeMo Guardrails</span><span>Claude Code</span></div>
-      </div>
-      <div class="job">
-        <div class="when">May 2025 – Jun 2026</div>
-        <h3>Generative AI &amp; Automation Engineer (Intern &amp; Working Student)</h3>
-        <div class="where">Hugo Boss AG · Germany</div>
-        <ul>
-          <li>Reduced chatbot hallucinations by 30% by adding a semantic routing layer.</li>
-          <li>Built an Excel-to-Markdown ingestion pipeline rolled out to 17,000+ employees.</li>
-          <li>Benchmarked SaaS and on-prem document parsing with Azure AI Document Intelligence, reaching 100% extraction accuracy on the evaluated set.</li>
-          <li>Added structured logging and monitoring of response times and API usage for production AI systems.</li>
-        </ul>
-        <div class="stack"><span>LangChain</span><span>LangGraph</span><span>LlamaIndex</span><span>Azure OpenAI</span><span>CI/CD</span></div>
-      </div>
-      <div class="job">
-        <div class="when">Nov 2023 – Apr 2025</div>
-        <h3>Data Scientist (Working Student)</h3>
-        <div class="where">Siemens Healthineers AG · Germany</div>
-        <ul>
-          <li>Automated supplier geolocation enrichment, cutting manual updates by 30%.</li>
-          <li>Introduced composite-key validation on supplier master data, improving KPI accuracy by 15%.</li>
-          <li>Built SQL pipelines, forecasting models and Power BI dashboards for supplier analytics.</li>
-        </ul>
-        <div class="stack"><span>SQL</span><span>Snowflake</span><span>Power BI</span><span>Python</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="wrap">
-    <h2>Skills</h2>
-    <p class="sub">Python is my primary language.</p>
-    <div class="skills">
-      <div class="sk"><h4>LLM &amp; Agents</h4><div class="stack"><span>LangGraph</span><span>LangChain</span><span>LlamaIndex</span><span>MCP</span><span>DSPy</span><span>Azure OpenAI</span><span>AWS Bedrock</span></div></div>
-      <div class="sk"><h4>Evaluation &amp; Safety</h4><div class="stack"><span>RAGAS</span><span>LLM-as-a-judge</span><span>NeMo Guardrails</span><span>Golden datasets</span><span>Pytest</span></div></div>
-      <div class="sk"><h4>Production</h4><div class="stack"><span>FastAPI</span><span>Pydantic</span><span>Docker</span><span>Kubernetes</span><span>GitHub Actions</span><span>Azure DevOps</span><span>Logfire</span></div></div>
-      <div class="sk"><h4>Data &amp; Storage</h4><div class="stack"><span>SQL</span><span>PostgreSQL / pgvector</span><span>Qdrant</span><span>Neo4j</span><span>MongoDB</span><span>Snowflake</span><span>Power BI</span></div></div>
-      <div class="sk"><h4>Machine Learning</h4><div class="stack"><span>PyTorch</span><span>scikit-learn</span><span>Hugging Face</span><span>NLP</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="education">
-  <div class="wrap">
-    <h2>Education</h2>
-    <p class="sub">&nbsp;</p>
-    <div class="edu">
-      <div class="sk">
-        <h4>M.Sc. Data Science</h4>
-        <p>Friedrich-Alexander-Universität Erlangen-Nürnberg</p>
-        <p>Thesis: <i>Empowering Autonomy in Spinal Cord Injury Patients</i> – patient-operated, on-device EMG decoding of hand movements</p>
-        <div class="when">Oct 2022 – Sep 2026</div>
-      </div>
-      <div class="sk">
-        <h4>B.Sc. Computer Science</h4>
-        <p>Annie Institute, India</p>
-        <div class="when">Aug 2018 – Aug 2021</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="contact" class="contact">
-  <div class="wrap">
-    <h2>Get in touch</h2>
-    <p class="sub">I'm open to AI and LLM engineering roles in Germany. The easiest way to reach me is by email or LinkedIn.</p>
-    <div class="btns">
-      <a class="btn primary" href="mailto:sweetysh0608@gmail.com">✉ sweetysh0608@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/sweety-sharma-75b69b18b/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/sweetyAT" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Sweety Sharma · Esslingen, Germany</span>
-    <span><a href="https://github.com/sweetyAT">GitHub</a><a href="https://www.linkedin.com/in/sweety-sharma-75b69b18b/">LinkedIn</a><a href="mailto:sweetysh0608@gmail.com">Email</a></span>
-  </div>
-</footer>
-
 </body>
 </html>
