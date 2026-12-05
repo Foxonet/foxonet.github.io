@@ -108,7 +108,7 @@ h2{font-size:30px;margin:0 0 8px;letter-spacing:-.01em}
 
 /* visual panel (dark dashboard); a screenshot in img/ covers it automatically */
 .shot{position:relative;border-radius:14px;overflow:hidden;background:#0f172a;box-shadow:0 20px 50px rgba(15,23,42,.18);aspect-ratio:16/10;color:#e2e8f0;font-family:var(--sans)}
-.shot > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;z-index:2}
+.shot > img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:10px;z-index:2}
 .panel{position:absolute;inset:0;padding:22px 24px;display:flex;flex-direction:column;gap:14px}
 .ph{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#94a3b8}
 .ph b{color:#f8fafc;font-size:14.5px}
@@ -303,7 +303,7 @@ footer a{color:var(--muted);margin-left:18px}
       <div class="ptext">
         <div class="pcat">Deep Learning · Medical Imaging</div>
         <h3>Breast Cancer Detection on Mammograms</h3>
-        <p>A research project at FAU's Machine Learning and Data Analytics (MaD) Lab. ResNet50 and VGG16 classifiers were trained on lesion patches from mammograms and then applied to full images. ResNet50 reached 90.2% and VGG16 89.0% patch-level accuracy, with around 72% accuracy on whole images. Training on overlapping lesion patches improved whole-image AUC from 0.76 to 0.79, and heatmaps were used to check which image regions drove each prediction.</p>
+        <p>A research project at FAU's Machine Learning and Data Analytics (MaD) Lab, following the patch-to-whole-image approach of Shen et al. (2019) on the CBIS-DDSM dataset. ImageNet-pretrained ResNet50 and VGG16 models were first trained to classify mammogram patches into five classes (background, benign/malignant mass, benign/malignant calcification), reaching 77% accuracy on the independent test set, compared with 63% for a randomly initialised network. The patch classifiers were then extended into whole-image classifiers. Training on 10 overlapping patches per lesion instead of one raised the per-image AUC from 0.71 to 0.76, and up to 0.78 with smaller top layers. Heatmaps were used to check whether the models focused on the lesion regions.</p>
         <div class="pills"><span>Python</span><span>PyTorch</span><span>ResNet50</span><span>VGG16</span><span>Medical Imaging</span></div>
         <div class="pbtns">
           <a class="pbtn solid" href="https://github.com/sweetyAT/breast_cancer_detection" target="_blank" rel="noopener">Source code</a>
@@ -311,17 +311,17 @@ footer a{color:var(--muted);margin-left:18px}
       </div>
       <div class="shot"><img src="img/breast.png" alt="Breast cancer detection results" onerror="this.remove()">
         <div class="panel">
-          <div class="ph"><div class="dots"><i></i><i></i><i></i></div><b>Patch → whole-image classification</b><span>FAU MaD Lab</span></div>
+          <div class="ph"><div class="dots"><i></i><i></i><i></i></div><b>5-class patch accuracy (test set)</b><span>CBIS-DDSM</span></div>
           <div class="bars">
-            <div class="brow">ResNet50<div class="btrack"><div class="bfill" style="width:90.2%;--c:#34d399"></div></div>90.2%</div>
-            <div class="brow">VGG16<div class="btrack"><div class="bfill" style="width:89%;--c:#60a5fa"></div></div>89.0%</div>
+            <div class="brow">Pretrained<div class="btrack"><div class="bfill" style="width:77%;--c:#34d399"></div></div>77%</div>
+            <div class="brow">From scratch<div class="btrack"><div class="bfill" style="width:63%;--c:#60a5fa"></div></div>63%</div>
           </div>
           <div class="tiles">
-            <div class="tile" style="--c:#fbbf24"><b>~72%</b><small>Whole-image acc.</small></div>
-            <div class="tile" style="--c:#f472b6"><b>0.76→0.79</b><small>Whole-image AUC</small></div>
+            <div class="tile" style="--c:#fbbf24"><b>0.71→0.76</b><small>AUC, 1 → 10 patches</small></div>
+            <div class="tile" style="--c:#f472b6"><b>0.78</b><small>Best whole-image AUC</small></div>
             <div class="tile" style="--c:#a78bfa"><b>Heatmaps</b><small>Interpretability</small></div>
           </div>
-          <div class="note">Patch-level accuracy on held-out data · AUC gain from overlapping lesion patches</div>
+          <div class="note">Accuracy and AUC on an independent test set · 95% CIs from 3,000 bootstrap runs</div>
         </div>
       </div>
     </div>
